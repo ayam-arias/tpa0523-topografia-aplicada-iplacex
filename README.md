@@ -6,6 +6,10 @@ Docente: Ian Arias Carrasco.
 
 El enfoque es de usuario de la topografía: se busca que el estudiante entienda la concepción de las mediciones, cómo se usa cada equipo y para qué sirve en obra, sin profundizar en el cálculo de gabinete.
 
+## ObraLab (práctica interactiva)
+
+Aplicación web en `obralab/`, creada por el docente Ian Franco Arias Carrasco. Incluye mira virtual, nivelación paso a paso, pendientes para caída de agua, corte y relleno, nivel, estación total, GNSS y un desafío final. Funciona sin conexión.
+
 ## Contenido
 
 | Carpeta | Archivos | Temas |

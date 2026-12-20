@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ObraLab · Topografía para la Construcción · IPLACEX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="hd">
+    <img src="img/logo_white.png" alt="IPLACEX">
+    <div class="sep"></div>
+    <div>
+      <h1>ObraLab · Topografía para la Construcción</h1>
+      <p>Taller de Topografía Aplicada TPA0523 · Técnico en Construcción Civil y Constructor Civil</p>
+    </div>
+    <div class="by">Aplicación creada por el docente<br><b>Ian Franco Arias Carrasco</b></div>
+  </div>
+  <nav id="nav">
+    <button data-t="inicio" class="on">Inicio</button>
+    <button data-t="mira">1 · Mira virtual</button>
+    <button data-t="niv">2 · Nivelación</button>
+    <button data-t="pend">3 · Pendientes</button>
+    <button data-t="corte">4 · Corte y relleno</button>
+    <button data-t="nivel">5 · El nivel</button>
+    <button data-t="ts">6 · Estación total</button>
+    <button data-t="gnss">7 · GNSS</button>
+    <button data-t="reto">8 · Desafío</button>
+  </nav>
+</header>
+<main>
+
+<!-- INICIO -->
+<section id="s-inicio" class="on">
+  <div class="hero">
+    <h2>Practica topografía como si estuvieras en la obra</h2>
+    <p>Tú no eres quien crea los datos topográficos: eres quien los usa para construir bien. Aquí vas a leer la mira, nivelar, dar pendiente al agua, calcular cuánto excavar y entender para qué sirven la estación total, el nivel y el GNSS.</p>
+    <p>Todo es interactivo: mueve los controles, equivócate sin miedo y mira qué pasa.</p>
+  </div>
+  <div class="mods" id="mods"></div>
+  <div class="cols2">
+    <div class="card">
+      <h2>¿Qué instrumento uso en obra?</h2>
+      <table class="t">
+        <tr><th>Tarea de obra</th><th>Instrumento</th><th>¿Por qué?</th></tr>
+        <tr><td>Fondo de zanja, radier, cota de piso</td><td>Nivel (o láser rotatorio)</td><td>Entrega un plano horizontal: se comparan alturas con una mira.</td></tr>
+        <tr><td>Ubicar ejes, esquinas y fundaciones</td><td>Estación total</td><td>Mide ángulo y distancia: ubica cada punto en el plano.</td></tr>
+        <tr><td>Terreno grande y abierto, topografía inicial</td><td>Receptor GNSS</td><td>Da coordenadas sin ver el punto anterior, con cielo abierto.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Ruta sugerida</h2>
+      <ol>
+        <li>Aprende a leer la mira (módulo 1).</li>
+        <li>Haz una nivelación completa sumando y restando (módulo 2).</li>
+        <li>Aplícala a la obra: pendientes y movimiento de tierras (módulos 3 y 4).</li>
+        <li>Conoce los equipos y por qué se usan (módulos 5, 6 y 7).</li>
+        <li>Pon a prueba lo aprendido (módulo 8).</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Fotografías de equipos reales</h2>
+    <p class="sub">Los niveles, estaciones totales, receptores GNSS y miras que verás son equipos que se usan en obra.</p>
+    <div class="gal">
+      <figure><img src="img/nivel_topcon.jpg" alt="Nivel automático"><figcaption>Nivel automático</figcaption></figure>
+      <figure><img src="img/mira.jpg" alt="Mira telescópica"><figcaption>Mira telescópica</figcaption></figure>
+      <figure><img src="img/ts_leica.jpg" alt="Estación total"><figcaption>Estación total</figcaption></figure>
+      <figure><img src="img/gnss_chc.jpg" alt="Receptor GNSS"><figcaption>Receptor GNSS</figcaption></figure>
+      <figure><img src="img/laser_topcon.jpg" alt="Láser rotatorio"><figcaption>Láser rotatorio</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 1 MIRA -->
+<section id="s-mira">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h2>Lo que ve el operador por el anteojo</h2>
+        <p class="sub">Esto es lo que se ve por el nivel. La línea horizontal del centro es el hilo medio: su lectura es la que importa.</p>
+        <div class="scope"><canvas id="tele"></canvas><canvas id="mini"></canvas></div>
+        <div class="msg info on" id="obsInfo"></div>
+      </div>
+      <div class="card">
+        <h2>Cómo se lee la mira</h2>
+        <ol>
+          <li><b>Metros y decímetros:</b> el número grande (rojo o negro) que queda justo bajo el hilo.</li>
+          <li><b>Centímetros:</b> cada bloque de la letra "E" vale 1 cm.</li>
+          <li><b>Milímetros:</b> se estiman a ojo entre dos bloques.</li>
+        </ol>
+        <div class="why"><b>¿Por qué se lee con tres decimales?</b> Porque en obra los errores se miden en milímetros: un error de 1 cm en la cota de un radier ya es visible.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Ejercicio: lee el hilo medio</h2>
+        <p class="sub">Escribe la lectura en metros con tres decimales. Ejemplo: 1,310</p>
+        <input id="mIn" class="big" type="text" inputmode="decimal" placeholder="0,000">
+        <div class="btns">
+          <button class="btn pri" id="mCheck">Comprobar</button>
+          <button class="btn" id="mSol">Ver solución</button>
+          <button class="btn am" id="mNew">Nueva lectura</button>
+        </div>
+        <div class="msg" id="mFb"></div>
+        <div class="stat">
+          <div><b id="mOk">0</b><span>Correctas</span></div>
+          <div><b id="mTot">0</b><span>Intentos</span></div>
+          <div><b id="mPct">0%</b><span>Efectividad</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Juega con las condiciones</h2>
+        <label>Distancia entre el nivel y la mira: <span class="pill" id="dLbl"></span></label>
+        <input type="range" id="mDist" min="8" max="60" step="1" value="20">
+        <label>Anteojo</label>
+        <select id="mMag"><option value="20">20× (más campo visible)</option><option value="24" selected>24×</option><option value="32">32× (más aumento)</option></select>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mInv"> Imagen invertida (anteojo astronómico)</label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mGuide"> Guía de lectura (modo aprendizaje)</label>
+        <div class="msg info" id="mGuideTxt"></div>
+        <div class="why"><b>Observa:</b> mientras más lejos está la mira, más se ve de ella y más difícil es leer los milímetros. Por eso en obra el nivel se instala a distancias cortas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 NIVELACION -->
+<section id="s-niv">
+  <div class="card">
+    <h2>Nivelación geométrica: de la lectura a la cota</h2>
+    <p class="sub">Mueve los controles y observa cómo cambian las lecturas. Después responde: ¿se suma, se resta, se multiplica o se divide?</p>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="svgw" id="nivSvg"></div>
+      <div class="card" style="margin-top:16px">
+        <h2>Libreta de terreno</h2>
+        <table class="t" id="nivTab"></table>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Cambia la situación</h2>
+        <label>Altura del trípode (lectura atrás sobre el PR): <span class="pill" id="nvA"></span></label>
+        <input type="range" id="nivLat" min="1.2" max="2.6" step="0.005" value="1.385">
+        <label>Terreno en el punto P respecto del PR: <span class="pill y" id="nvD"></span></label>
+        <input type="range" id="nivD" min="-1.2" max="1" step="0.005" value="-0.145">
+        <div class="btns"><button class="btn am" id="nivNew">Nuevo ejercicio al azar</button></div>
+      </div>
+      <div class="card">
+        <h2>Paso 1 · Mira atrás sobre el PR</h2>
+        <p class="sub" id="p1Txt"></p>
+        <div class="opts" id="op1"></div>
+        <label>Resultado: altura instrumental (CI) en metros</label>
+        <input id="in1" class="big" type="text" inputmode="decimal" placeholder="0,000">
+        <div class="btns"><button class="btn pri" id="ck1">Comprobar paso 1</button></div>
+        <div class="msg" id="fb1"></div>
+      </div>
+      <div class="card" id="c2" style="opacity:.45">
+        <h2>Paso 2 · Mira adelante sobre P</h2>
+        <p class="sub" id="p2Txt"></p>
+        <div class="opts" id="op2"></div>
+        <label>Resultado: cota de P en metros</label>
+        <input id="in2" class="big" type="text" inputmode="decimal" placeholder="0,000">
+        <div class="btns"><button class="btn pri" id="ck2">Comprobar paso 2</button></div>
+        <div class="msg" id="fb2"></div>
+      </div>
+      <div class="card" id="c3" style="opacity:.45">
+        <h2>Paso 3 · ¿P está más alto o más bajo?</h2>
+        <p class="sub">Compara las dos lecturas. Pista: la mira marca hacia arriba desde el suelo.</p>
+        <div class="opts" id="op3"></div>
+        <div class="msg" id="fb3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PENDIENTES -->
+<section id="s-pend">
+  <div class="card">
+    <h2>Obra: darle caída al agua</h2>
+    <p class="sub">Un patio, un radier de bodega o una rampa deben botar el agua hacia el desagüe. El topógrafo entrega la cota; tú la construyes con la pendiente correcta.</p>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="svgw" id="pSvg"></div>
+      <div class="card" style="margin-top:16px">
+        <h2>Conversor de pendiente</h2>
+        <div class="kv" id="pConv"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Cambia el proyecto</h2>
+        <label>Largo del paño hasta el desagüe: <span class="pill" id="pLv"></span></label>
+        <input type="range" id="pL" min="2" max="30" step="0.5" value="8">
+        <label>Pendiente de diseño: <span class="pill y" id="pPv"></span></label>
+        <input type="range" id="pP" min="0.5" max="5" step="0.5" value="2">
+        <label>Lectura de la mira en el punto alto: <span class="pill" id="pAv"></span></label>
+        <input type="range" id="pA" min="1" max="2.2" step="0.005" value="1.5">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pEx" checked> Exagerar la inclinación para verla</label>
+        <div class="why"><b>¿Por qué?</b> El agua baja siempre al punto más bajo. Para que escurra, el punto bajo debe quedar más abajo: en la mira, eso es una lectura <b>mayor</b>.</div>
+      </div>
+      <div class="card">
+        <h2>Ejercicio de replanteo</h2>
+        <p class="sub" id="pQ"></p>
+        <label>1) Desnivel entre los dos extremos (m)</label>
+        <input id="pI1" class="big" type="text" inputmode="decimal" placeholder="0,000">
+        <label>2) Cota del desagüe (m)</label>
+        <input id="pI2" class="big" type="text" inputmode="decimal" placeholder="0,000">
+        <label>3) Lectura que debe marcar la mira en el desagüe (m)</label>
+        <input id="pI3" class="big" type="text" inputmode="decimal" placeholder="0,000">
+        <div class="btns">
+          <button class="btn pri" id="pCk">Comprobar</button>
+          <button class="btn" id="pSol">Ver solución</button>
+          <button class="btn am" id="pNew">Nuevo ejercicio</button>
+        </div>
+        <div class="msg" id="pFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CORTE Y RELLENO -->
+<section id="s-corte">
+  <div class="card">
+    <h2>Obra: ¿cuánto excavo y cuánto relleno?</h2>
+    <p class="sub">Antes de construir una plataforma hay que comparar la cota del terreno natural con la cota del proyecto. Mueve el terreno y el proyecto y observa el corte (hay que sacar tierra) y el relleno (hay que agregar).</p>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="svgw" id="cSvg"></div>
+      <div class="card" style="margin-top:16px"><h2>Resultados</h2><table class="t" id="cTab"></table><div class="msg info on" id="cBal"></div></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Cota del proyecto</h2>
+        <label>Plataforma terminada: <span class="pill y" id="cPv"></span></label>
+        <input type="range" id="cP" min="99" max="102" step="0.01" value="100.5">
+        <h3>Terreno natural</h3>
+        <div id="cSl"></div>
+        <div class="btns"><button class="btn am" id="cNewT">Terreno al azar</button></div>
+        <div class="why"><b>Regla:</b> diferencia = cota del terreno − cota del proyecto. Si es positiva, el terreno está sobre el proyecto: <b>corte</b>. Si es negativa: <b>relleno</b>.</div>
+      </div>
+      <div class="card">
+        <h2>Ejercicio rápido</h2>
+        <p class="sub" id="cQ"></p>
+        <div class="opts" id="cOp"></div>
+        <label>¿Cuántos metros? (valor positivo)</label>
+        <input id="cIn" class="big" type="text" inputmode="decimal" placeholder="0,00">
+        <div class="btns"><button class="btn pri" id="cCk">Comprobar</button><button class="btn am" id="cNew">Otro caso</button></div>
+        <div class="msg" id="cFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 NIVEL -->
+<section id="s-nivel">
+  <div class="card">
+    <h2>El nivel: la herramienta de las alturas</h2>
+    <p class="sub">El nivel solo hace una cosa, pero la hace muy bien: crea una visual perfectamente horizontal. Con ella y una mira, comparas alturas.</p>
+    <div class="cols3">
+      <div class="fig"><img src="img/nivel_topcon.jpg" alt="Nivel automático"><div><b>Nivel automático</b><br><span class="sub">El más usado en obra.</span></div></div>
+      <div class="fig"><img src="img/nivel_leica.jpg" alt="Nivel Leica"><div><b>Otro modelo</b><br><span class="sub">Mismas partes básicas.</span></div></div>
+      <div class="fig"><img src="img/laser_topcon.jpg" alt="Láser rotatorio"><div><b>Láser rotatorio</b><br><span class="sub">Proyecta un plano horizontal; un receptor en la mira lo detecta.</span></div></div>
+    </div>
+  </div>
+  <div class="cols2">
+    <div class="card">
+      <h2>Nivela la burbuja</h2>
+      <p class="sub">Gira los tornillos nivelantes para llevar la burbuja al centro. Subir un tornillo empuja la burbuja hacia él.</p>
+      <div class="svgw" id="bSvg"></div>
+      <div class="cols3" style="margin-top:10px" id="bCtl"></div>
+      <div class="btns"><button class="btn am" id="bNew">Desnivelar de nuevo</button></div>
+      <div class="msg" id="bFb"></div>
+    </div>
+    <div class="card">
+      <h2>Partes del nivel</h2>
+      <div class="hot" id="hot"></div>
+      <div class="msg info on" id="hotTxt">Toca una parte para ver qué hace y por qué existe.</div>
+      <h3>¿Por qué es importante nivelar?</h3>
+      <div class="why">Si el nivel está inclinado, la visual deja de ser horizontal y toda lectura queda con error. El error crece con la distancia: a 40 m, una inclinación pequeña puede significar varios centímetros de diferencia en la cota del radier.</div>
+      <h3>Una mira, dos fotos</h3>
+      <div class="fig"><img src="img/mira.jpg" alt="Mira"><img src="img/mira_barras.jpg" alt="Mira de código de barras"></div>
+      <p class="sub">A la izquierda, mira de lectura directa. A la derecha, mira de código de barras para niveles digitales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ESTACION TOTAL -->
+<section id="s-ts">
+  <div class="card">
+    <h2>Estación total y taquímetro: ángulo + distancia = posición</h2>
+    <p class="sub">En obra se usa para marcar ejes, esquinas, fundaciones y pilares en el lugar exacto que dice el plano.</p>
+    <div class="cols3">
+      <div class="fig"><img src="img/ts_leica.jpg" alt="Estación total"><div><b>Estación total</b><br><span class="sub">Mide ángulos y distancias, y guarda los datos.</span></div></div>
+      <div class="fig"><img src="img/ts_topcon.jpg" alt="Estaciones totales"><div><b>Con prisma o sin prisma</b><br><span class="sub">La distancia se mide con un rayo.</span></div></div>
+      <div class="fig"><img src="img/ts_sokkia.jpg" alt="Estación total robótica"><div><b>Modelos modernos</b><br><span class="sub">Pantalla, cámara y control remoto.</span></div></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h2>Replantea una esquina de la casa</h2>
+        <p class="sub">Tu estación está en el punto de origen y miras hacia el norte (0°). Elige una esquina y apunta el prisma con el ángulo y la distancia correctos.</p>
+        <div class="opts" id="tsCorner"></div>
+        <div class="svgw" style="margin-top:10px" id="tsSvg"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Controles</h2>
+        <label>Ángulo horizontal (desde el norte, hacia la derecha): <span class="pill" id="tsAv"></span></label>
+        <input type="range" id="tsA" min="0" max="360" step="0.1" value="45">
+        <label>Distancia horizontal: <span class="pill y" id="tsDv"></span></label>
+        <input type="range" id="tsD" min="1" max="35" step="0.1" value="15">
+        <div class="kv" style="margin-top:10px" id="tsKv"></div>
+        <div class="btns"><button class="btn" id="tsHint">Mostrar la solución</button></div>
+        <div class="msg" id="tsFb"></div>
+        <div class="why"><b>¿Por qué ángulo y distancia?</b> Con esos dos datos, la estación calcula la posición (este y norte) del punto. Es como apuntar con el dedo y decir a cuántos metros está.</div>
+      </div>
+      <div class="card">
+        <h2>¿Qué mide cada equipo?</h2>
+        <table class="t">
+          <tr><th>Equipo</th><th>Mide</th></tr>
+          <tr><td>Teodolito (taquímetro) electrónico</td><td>Ángulos horizontales y verticales. La distancia se estima con los hilos de la mira.</td></tr>
+          <tr><td>Estación total</td><td>Ángulos y distancia con rayo; calcula coordenadas.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Distancia con los hilos estadimétricos</h2>
+    <p class="sub">Un taquímetro puede medir distancia sin huincha: lee los hilos superior e inferior en la mira. Mueve los hilos y mira la distancia.</p>
+    <div class="cols2">
+      <div>
+        <label>Hilo superior (HS): <span class="pill" id="stH"></span></label>
+        <input type="range" id="stS" min="1.1" max="2.5" step="0.005" value="1.6">
+        <label>Hilo inferior (HI): <span class="pill" id="stI"></span></label>
+        <input type="range" id="stIn" min="0.9" max="2.3" step="0.005" value="1.4">
+        <div class="kv" style="margin-top:10px" id="stKv"></div>
+        <div class="why"><b>Regla simple:</b> distancia = 100 × (HS − HI). Si entre los hilos hay 0,200 m de mira, el punto está a 20 m.</div>
+      </div>
+      <div class="svgw" id="stSvg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 GNSS -->
+<section id="s-gnss">
+  <div class="card">
+    <h2>GNSS: posición desde el espacio</h2>
+    <p class="sub">El receptor GNSS recibe señales de satélites de varias constelaciones (GPS, GLONASS, Galileo y BeiDou). En obra se usa en terrenos abiertos para ubicar puntos y levantar el terreno.</p>
+    <div class="cols3">
+      <div class="fig"><img src="img/gnss_chc.jpg" alt="Receptor GNSS"><div><b>Receptor GNSS</b><br><span class="sub">Se instala sobre un jalón o trípode.</span></div></div>
+      <div class="fig"><img src="img/gnss_emlid.jpg" alt="Receptor Emlid"><div><b>Compacto</b><br><span class="sub">Cabe en una mochila.</span></div></div>
+      <div class="fig"><img src="img/gnss_south.jpg" alt="Receptor South"><div><b>Con antena integrada</b><br><span class="sub">Recibe y corrige en el mismo equipo.</span></div></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>El cielo visto desde tu obra</h2>
+      <p class="sub">El centro es el cenit (sobre tu cabeza) y el borde es el horizonte. Cada punto es un satélite.</p>
+      <canvas id="gCv" style="width:100%;max-width:440px;aspect-ratio:1;display:block;margin:0 auto"></canvas>
+      <div style="text-align:center;font-size:13px;color:var(--mut);margin-top:6px"><span style="color:#0000fc">● GPS</span> · <span style="color:#c1121f">● GLONASS</span> · <span style="color:#0a8a4a">● Galileo</span> · <span style="color:#d79a00">● BeiDou</span></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Cambia las condiciones</h2>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gObs"> Hay un edificio o árboles altos al lado</label>
+        <label>Máscara de elevación: <span class="pill" id="gMv"></span></label>
+        <input type="range" id="gM" min="0" max="40" step="1" value="10">
+        <label>Método de trabajo</label>
+        <select id="gMode"><option value="a">Autónomo (sin correcciones)</option><option value="d">Con corrección diferencial</option><option value="r" selected>RTK (base o red de corrección)</option></select>
+        <div class="kv" style="margin-top:12px" id="gKv"></div>
+        <div class="msg info on" id="gMsg"></div>
+      </div>
+      <div class="card">
+        <h2>Los porqués del GNSS</h2>
+        <div class="why"><b>¿Por qué cuatro satélites como mínimo?</b> Hay cuatro incógnitas: este, norte, altura y el error del reloj del receptor.</div>
+        <div class="why"><b>¿Por qué necesita cielo abierto?</b> Edificios y árboles bloquean o rebotan la señal: se pierden satélites y la posición empeora.</div>
+        <div class="why"><b>¿Por qué RTK?</b> Un equipo en un punto conocido (base) mide los errores y se los envía al equipo móvil, que corrige su posición.</div>
+        <div class="why"><b>Ojo con la altura:</b> la altura con GNSS es menos precisa que la posición horizontal. Para cotas de radier o fondo de zanja se usa nivel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section id="s-reto">
+  <div class="card">
+    <h2>Desafío de obra</h2>
+    <p class="sub">Diez preguntas de práctica para repasar. No reemplaza la evaluación oficial del taller.</p>
+    <div class="stat"><div><b id="rOk">0</b><span>Correctas</span></div><div><b id="rTot">0 / 10</b><span>Respondidas</span></div></div>
+    <div class="btns"><button class="btn am" id="rNew">Reiniciar desafío</button></div>
+    <div class="msg" id="rFin"></div>
+  </div>
+  <div id="rQs"></div>
+</section>
+
+</main>
+<footer>
+  Aplicación didáctica creada por el docente <b>Ian Franco Arias Carrasco</b> · IPLACEX · Taller de Topografía Aplicada TPA0523.<br>
+  Fotografías de equipos con fines ilustrativos (Topcon, Sokkia, Leica Geosystems, CHCNAV, Emlid, South). Mira virtual adaptada de MensuraLab.<br>
+  Referencia: Ghilani, C. D. y Wolf, P. R. (2018). <i>Elementary surveying: An introduction to geomatics</i> (15.ª ed.). Pearson.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
