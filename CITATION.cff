@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si usa este material, cítelo con estos datos."
+type: software
+title: "TPA0523: topografía aplicada a la construcción"
+date-released: "2026-12-20"
+abstract: "Material docente de nivelación simple y cerrada para construcción, con guías, planilla de cálculo y la práctica interactiva ObraLab."
+authors:
+  - given-names: "Ian"
+    family-names: "Arias-Carrasco"
+    orcid: "https://orcid.org/0009-0000-6518-7572"
+repository-code: "https://github.com/ayam-arias/tpa0523-topografia-aplicada-iplacex"
+url: "https://ayam-arias.github.io/tpa0523-topografia-aplicada-iplacex/"
+keywords:
+  - "topografía"
+  - "nivelación"
+  - "construcción"
+  - "educación"
+  - "Chile"

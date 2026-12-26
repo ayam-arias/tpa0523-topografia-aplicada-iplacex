@@ -33,3 +33,9 @@ Aplicación web en `obralab/`, creada por el docente Ian Franco Arias Carrasco. 
 ## Nota
 
 Repositorio de uso académico. Los datos de los ejemplos son referenciales.
+
+## Cómo citar
+
+Arias-Carrasco, I. (2026). *TPA0523: topografía aplicada a la construcción* [Software]. GitHub. https://github.com/ayam-arias/tpa0523-topografia-aplicada-iplacex
+
+GitHub también entrega la cita en APA y BibTeX con el botón "Cite this repository".
